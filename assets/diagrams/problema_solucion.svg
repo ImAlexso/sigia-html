@@ -1,0 +1,108 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1920" height="1080" viewBox="0 0 1920 1080">
+
+<defs>
+  <filter id="shadow" x="-25%" y="-25%" width="150%" height="150%">
+    <feDropShadow dx="0" dy="18" stdDeviation="18" flood-color="#94A3B8" flood-opacity="0.15"/>
+  </filter>
+
+  <filter id="smallShadow" x="-25%" y="-25%" width="150%" height="150%">
+    <feDropShadow dx="0" dy="8" stdDeviation="10" flood-color="#94A3B8" flood-opacity="0.11"/>
+  </filter>
+
+  <linearGradient id="sigiaPanel" x1="0" y1="0" x2="1" y2="1">
+    <stop offset="0%" stop-color="#FFFFFF"/>
+    <stop offset="100%" stop-color="#EEF4FF"/>
+  </linearGradient>
+
+  <radialGradient id="hubGlow" cx="50%" cy="50%" r="60%">
+    <stop offset="0%" stop-color="#2D6CFF" stop-opacity="0.18"/>
+    <stop offset="100%" stop-color="#2D6CFF" stop-opacity="0"/>
+  </radialGradient>
+
+  <pattern id="grid" width="42" height="42" patternUnits="userSpaceOnUse">
+    <path d="M42 0 L0 0 0 42" fill="none" stroke="#E8EDF5" stroke-width="1"/>
+  </pattern>
+
+  <marker id="arrow" markerWidth="16" markerHeight="12" refX="14" refY="6" orient="auto">
+    <path d="M0,0 L16,6 L0,12 Z" fill="#2457D6"/>
+  </marker>
+</defs>
+
+<rect width="1920" height="1080" fill="#F8FAFC"/>
+<rect width="1920" height="1080" fill="url(#grid)" opacity="0.6"/>
+<circle cx="1620" cy="120" r="320" fill="#2457D6" opacity="0.045"/>
+<circle cx="240" cy="1020" r="330" fill="#D12653" opacity="0.04"/>
+<rect x="92.0" y="230.0" width="590.0" height="600.0" rx="34.0" fill="#FFFFFF" stroke="#D8E2EE" stroke-width="1.2" filter="url(#shadow)"/>
+<text x="130.0" y="285.0" text-anchor="start" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="18" font-weight="850" fill="#D12653" opacity="1">ANTES</text>
+<text x="130.0" y="330.0" text-anchor="start" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="38" font-weight="900" fill="#152238" opacity="1">Canales dispersos</text>
+<text x="132.0" y="368.0" text-anchor="start" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="20" font-weight="450" fill="#64748B" opacity="1">Cada dato vive en un sitio distinto.</text>
+<circle cx="398" cy="560" r="54" fill="#FFF1F5" stroke="#D12653" stroke-width="2" stroke-dasharray="7 8" opacity="0.95"/>
+<text x="398.0" y="570.0" text-anchor="middle" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="42" font-weight="900" fill="#D12653" opacity="1">?</text>
+<path d="M 265.0 468.0 C 331.5 398.0, 331.5 630.0, 398 560" fill="none" stroke="#D12653" stroke-width="2.2" opacity="0.42" stroke-dasharray="7 9"/>
+<path d="M 503.0 448.0 C 450.5 378.0, 450.5 630.0, 398 560" fill="none" stroke="#C87422" stroke-width="2.2" opacity="0.42" stroke-dasharray="7 9"/>
+<path d="M 247.0 658.0 C 322.5 588.0, 322.5 630.0, 398 560" fill="none" stroke="#2457D6" stroke-width="2.2" opacity="0.42" stroke-dasharray="7 9"/>
+<path d="M 513.0 683.0 C 455.5 613.0, 455.5 630.0, 398 560" fill="none" stroke="#0B8A63" stroke-width="2.2" opacity="0.42" stroke-dasharray="7 9"/>
+<g transform="rotate(-5 265.0 468.0)">
+<rect x="150.0" y="430.0" width="230.0" height="76.0" rx="20.0" fill="#FFFFFF" stroke="#D8E2EE" stroke-width="1.2" filter="url(#smallShadow)"/>
+<circle cx="184.0" cy="468.0" r="12" fill="#D12653" opacity="0.95"/>
+<text x="210.0" y="476.0" text-anchor="start" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="22" font-weight="820" fill="#152238" opacity="1">Correo</text>
+</g>
+<g transform="rotate(4 503.0 448.0)">
+<rect x="388.0" y="410.0" width="230.0" height="76.0" rx="20.0" fill="#FFFFFF" stroke="#D8E2EE" stroke-width="1.2" filter="url(#smallShadow)"/>
+<circle cx="422.0" cy="448.0" r="12" fill="#C87422" opacity="0.95"/>
+<text x="448.0" y="456.0" text-anchor="start" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="22" font-weight="820" fill="#152238" opacity="1">Mensajes</text>
+</g>
+<g transform="rotate(4 247.0 658.0)">
+<rect x="132.0" y="620.0" width="230.0" height="76.0" rx="20.0" fill="#FFFFFF" stroke="#D8E2EE" stroke-width="1.2" filter="url(#smallShadow)"/>
+<circle cx="166.0" cy="658.0" r="12" fill="#2457D6" opacity="0.95"/>
+<text x="192.0" y="666.0" text-anchor="start" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="22" font-weight="820" fill="#152238" opacity="1">Capturas</text>
+</g>
+<g transform="rotate(-4 513.0 683.0)">
+<rect x="398.0" y="645.0" width="230.0" height="76.0" rx="20.0" fill="#FFFFFF" stroke="#D8E2EE" stroke-width="1.2" filter="url(#smallShadow)"/>
+<circle cx="432.0" cy="683.0" r="12" fill="#0B8A63" opacity="0.95"/>
+<text x="458.0" y="691.0" text-anchor="start" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="22" font-weight="820" fill="#152238" opacity="1">Excel</text>
+</g>
+<circle cx="960" cy="540" r="175" fill="url(#hubGlow)"/>
+<circle cx="960" cy="540" r="98" fill="#EEF4FF" stroke="#2457D6" stroke-width="2.2" filter="url(#shadow)"/>
+<circle cx="960" cy="540" r="74" fill="#FFFFFF" stroke="#D8E2EE" stroke-width="1.2"/>
+<text x="960.0" y="525.0" text-anchor="middle" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="34" font-weight="950" fill="#2457D6" opacity="1">SIGIA</text>
+<text x="960.0" y="558.0" text-anchor="middle" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="19" font-weight="700" fill="#64748B" opacity="1">centraliza</text>
+<path d="M 700 540 C 785 540, 830 540, 856 540" fill="none" stroke="#2457D6" stroke-width="5" opacity="0.95" marker-end="url(#arrow)"/>
+<path d="M 1064 540 C 1110 540, 1165 540, 1215 540" fill="none" stroke="#2457D6" stroke-width="5" opacity="0.95" marker-end="url(#arrow)"/>
+<line x1="960.0" y1="540.0" x2="860.0" y2="410.0" stroke="#2457D6" stroke-width="1.5" opacity="0.35"/>
+<circle cx="860" cy="410" r="31" fill="#FFFFFF" stroke="#2457D6" stroke-width="1.6" filter="url(#smallShadow)"/>
+<text x="860.0" y="416.0" text-anchor="middle" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="16" font-weight="900" fill="#2457D6" opacity="1">API</text>
+<line x1="960.0" y1="540.0" x2="1082.0" y2="416.0" stroke="#0B8A63" stroke-width="1.5" opacity="0.35"/>
+<circle cx="1082" cy="416" r="31" fill="#FFFFFF" stroke="#0B8A63" stroke-width="1.6" filter="url(#smallShadow)"/>
+<text x="1082.0" y="422.0" text-anchor="middle" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="16" font-weight="900" fill="#0B8A63" opacity="1">JWT</text>
+<line x1="960.0" y1="540.0" x2="850.0" y2="670.0" stroke="#C87422" stroke-width="1.5" opacity="0.35"/>
+<circle cx="850" cy="670" r="31" fill="#FFFFFF" stroke="#C87422" stroke-width="1.6" filter="url(#smallShadow)"/>
+<text x="850.0" y="676.0" text-anchor="middle" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="16" font-weight="900" fill="#C87422" opacity="1">SQL</text>
+<line x1="960.0" y1="540.0" x2="1080.0" y2="666.0" stroke="#1399C8" stroke-width="1.5" opacity="0.35"/>
+<circle cx="1080" cy="666" r="31" fill="#FFFFFF" stroke="#1399C8" stroke-width="1.6" filter="url(#smallShadow)"/>
+<text x="1080.0" y="672.0" text-anchor="middle" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="16" font-weight="900" fill="#1399C8" opacity="1">Blob</text>
+<rect x="1240.0" y="230.0" width="560.0" height="600.0" rx="36.0" fill="url(#sigiaPanel)" stroke="#D8E2EE" stroke-width="1.4" filter="url(#shadow)"/>
+<text x="1288.0" y="292.0" text-anchor="start" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="18" font-weight="850" fill="#0B8A63" opacity="1">CON SIGIA</text>
+<text x="1288.0" y="340.0" text-anchor="start" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="38" font-weight="900" fill="#152238" opacity="1">Incidencia trazable</text>
+<text x="1288.0" y="376.0" text-anchor="start" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="19" font-weight="450" fill="#64748B" opacity="1">Todo el contexto del caso queda organizado.</text>
+<rect x="1288.0" y="445.0" width="464.0" height="300.0" rx="28.0" fill="#FFFFFF" stroke="#2D6CFF" stroke-width="1.45" />
+<circle cx="1312.0" cy="488.0" r="7" fill="#2D6CFF"/>
+<text x="1334.0" y="493.0" text-anchor="start" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="17" font-weight="850" fill="#2457D6" opacity="1">Estado</text>
+<text x="1456.0" y="493.0" text-anchor="start" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="16" font-weight="500" fill="#64748B" opacity="1">En curso</text>
+<line x1="1310.0" y1="511.0" x2="1730.0" y2="511.0" stroke="#D8E2EE" stroke-width="1" opacity="0.8"/>
+<circle cx="1312.0" cy="540.0" r="7" fill="#2D6CFF"/>
+<text x="1334.0" y="545.0" text-anchor="start" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="17" font-weight="850" fill="#2457D6" opacity="1">Responsable</text>
+<text x="1456.0" y="545.0" text-anchor="start" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="16" font-weight="500" fill="#64748B" opacity="1">Equipo y técnico asignado</text>
+<line x1="1310.0" y1="563.0" x2="1730.0" y2="563.0" stroke="#D8E2EE" stroke-width="1" opacity="0.8"/>
+<circle cx="1312.0" cy="592.0" r="7" fill="#2D6CFF"/>
+<text x="1334.0" y="597.0" text-anchor="start" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="17" font-weight="850" fill="#2457D6" opacity="1">Mensajes</text>
+<text x="1456.0" y="597.0" text-anchor="start" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="16" font-weight="500" fill="#64748B" opacity="1">Conversación asociada</text>
+<line x1="1310.0" y1="615.0" x2="1730.0" y2="615.0" stroke="#D8E2EE" stroke-width="1" opacity="0.8"/>
+<circle cx="1312.0" cy="644.0" r="7" fill="#2D6CFF"/>
+<text x="1334.0" y="649.0" text-anchor="start" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="17" font-weight="850" fill="#2457D6" opacity="1">Adjuntos</text>
+<text x="1456.0" y="649.0" text-anchor="start" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="16" font-weight="500" fill="#64748B" opacity="1">Evidencias vinculadas</text>
+<line x1="1310.0" y1="667.0" x2="1730.0" y2="667.0" stroke="#D8E2EE" stroke-width="1" opacity="0.8"/>
+<circle cx="1312.0" cy="696.0" r="7" fill="#2D6CFF"/>
+<text x="1334.0" y="701.0" text-anchor="start" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="17" font-weight="850" fill="#2457D6" opacity="1">Historial</text>
+<text x="1456.0" y="701.0" text-anchor="start" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="16" font-weight="500" fill="#64748B" opacity="1">Acciones registradas</text>
+</svg>

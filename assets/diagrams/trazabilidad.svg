@@ -1,0 +1,75 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1720" height="210" viewBox="0 0 1720 210">
+
+<defs>
+  <filter id="shadow" x="-25%" y="-40%" width="150%" height="180%">
+    <feDropShadow dx="0" dy="8" stdDeviation="10" flood-color="#94A3B8" flood-opacity="0.13"/>
+  </filter>
+
+  <marker id="arrow" markerWidth="14" markerHeight="10" refX="12" refY="5" orient="auto">
+    <path d="M0,0 L14,5 L0,10 Z" fill="#2457D6"/>
+  </marker>
+</defs>
+
+<rect width="1720" height="210" fill="transparent"/>
+<line x1="84.0" y1="104.0" x2="1636.0" y2="104.0" stroke="#2457D6" stroke-width="3" opacity="0.18"/>
+<rect x="98.0" y="42.0" width="300.0" height="124.0" rx="24.0" fill="#FFFFFF" stroke="#D8E2EE" stroke-width="1.1" filter="url(#shadow)"/>
+<rect x="114.0" y="60.0" width="54.0" height="54.0" rx="18.0" fill="#EEF4FF" stroke="#2457D6" stroke-width="1.1" />
+<g stroke="#2457D6" fill="none" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+<path d="M 127 86 Q 139 72 151 86"/>
+<rect x="127" y="86" width="24" height="18" rx="6"/>
+<line x1="131" y1="80" x2="127" y2="74"/>
+<line x1="147" y1="80" x2="151" y2="74"/>
+<circle cx="134" cy="92" r="1.6" fill="#2457D6" stroke="none"/>
+<circle cx="144" cy="92" r="1.6" fill="#2457D6" stroke="none"/>
+<line x1="123" y1="90" x2="127" y2="90"/>
+<line x1="151" y1="90" x2="155" y2="90"/>
+<line x1="133" y1="104" x2="133" y2="109"/>
+<line x1="145" y1="104" x2="145" y2="109"/>
+</g>
+<text x="184.0" y="88.0" text-anchor="start" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="22" font-weight="900" fill="#152238">Crear</text>
+<text x="184.0" y="118.0" text-anchor="start" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="14" font-weight="550" fill="#64748B">manual · IA · catálogos</text>
+<rect x="426.0" y="42.0" width="300.0" height="124.0" rx="24.0" fill="#FFFFFF" stroke="#D8E2EE" stroke-width="1.1" filter="url(#shadow)"/>
+<rect x="442.0" y="60.0" width="54.0" height="54.0" rx="18.0" fill="#F5F3FF" stroke="#7C3AED" stroke-width="1.1" />
+<g stroke="#7C3AED" fill="none" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+<path d="M 457 96 C 465 78, 483 76, 481 92 C 479 106, 463 106, 457 96 Z"/>
+<path d="M 463 96 C 469 90, 473 86, 479 82"/>
+<path d="M 461 100 C 467 96, 473 92, 477 90"/>
+</g>
+<text x="512.0" y="88.0" text-anchor="start" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="22" font-weight="900" fill="#152238">Validar</text>
+<text x="512.0" y="118.0" text-anchor="start" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="14" font-weight="550" fill="#64748B">JWT · rol · permisos</text>
+<rect x="754.0" y="42.0" width="300.0" height="124.0" rx="24.0" fill="#FFFFFF" stroke="#D8E2EE" stroke-width="1.1" filter="url(#shadow)"/>
+<rect x="770.0" y="60.0" width="54.0" height="54.0" rx="18.0" fill="#FFF7ED" stroke="#C87422" stroke-width="1.1" />
+<g stroke="#C87422" fill="none" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+<ellipse cx="797" cy="78" rx="14" ry="6"/>
+<path d="M 783 78 V 98 C 783 102, 791 106, 797 106 C 803 106, 811 102, 811 98 V 78"/>
+<path d="M 783 88 C 783 92, 791 96, 797 96 C 803 96, 811 92, 811 88"/>
+</g>
+<text x="840.0" y="88.0" text-anchor="start" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="22" font-weight="900" fill="#152238">Persistir</text>
+<text x="840.0" y="118.0" text-anchor="start" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="14" font-weight="550" fill="#64748B">estado · prioridad</text>
+<text x="840.0" y="137.0" text-anchor="start" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="14" font-weight="550" fill="#64748B">responsable</text>
+<rect x="1082.0" y="42.0" width="300.0" height="124.0" rx="24.0" fill="#FFFFFF" stroke="#D8E2EE" stroke-width="1.1" filter="url(#shadow)"/>
+<rect x="1098.0" y="60.0" width="54.0" height="54.0" rx="18.0" fill="#ECFEFF" stroke="#0891B2" stroke-width="1.1" />
+<g stroke="#0891B2" fill="none" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+<path d="M 1111 80 H 1139 V 96 H 1123 L 1117 102 V 96 H 1111 Z"/>
+<line x1="1117" y1="86" x2="1133" y2="86"/>
+<line x1="1117" y1="92" x2="1129" y2="92"/>
+<path d="M 1135 78 L 1143 78 L 1143 86"/>
+</g>
+<text x="1168.0" y="88.0" text-anchor="start" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="22" font-weight="900" fill="#152238">Enriquecer</text>
+<text x="1168.0" y="118.0" text-anchor="start" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="14" font-weight="550" fill="#64748B">mensajes · adjuntos</text>
+<text x="1168.0" y="137.0" text-anchor="start" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="14" font-weight="550" fill="#64748B">eventos</text>
+<rect x="1410.0" y="42.0" width="300.0" height="124.0" rx="24.0" fill="#FFFFFF" stroke="#D8E2EE" stroke-width="1.1" filter="url(#shadow)"/>
+<rect x="1426.0" y="60.0" width="54.0" height="54.0" rx="18.0" fill="#ECFDF5" stroke="#0B8A63" stroke-width="1.1" />
+<g stroke="#0B8A63" fill="none" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+<circle cx="1453" cy="88" r="16"/>
+<path d="M 1446 89 L 1451 94 L 1460 83"/>
+</g>
+<text x="1496.0" y="88.0" text-anchor="start" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="22" font-weight="900" fill="#152238">Cerrar</text>
+<text x="1496.0" y="118.0" text-anchor="start" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="14" font-weight="550" fill="#64748B">resolución · cierre</text>
+<text x="1496.0" y="137.0" text-anchor="start" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="14" font-weight="550" fill="#64748B">historial</text>
+<line x1="404.0" y1="104.0" x2="418.0" y2="104.0" stroke="#2457D6" stroke-width="3" opacity="0.85" marker-end="url(#arrow)"/>
+<line x1="732.0" y1="104.0" x2="746.0" y2="104.0" stroke="#2457D6" stroke-width="3" opacity="0.85" marker-end="url(#arrow)"/>
+<line x1="1060.0" y1="104.0" x2="1074.0" y2="104.0" stroke="#2457D6" stroke-width="3" opacity="0.85" marker-end="url(#arrow)"/>
+<line x1="1388.0" y1="104.0" x2="1402.0" y2="104.0" stroke="#2457D6" stroke-width="3" opacity="0.85" marker-end="url(#arrow)"/>
+<text x="860.0" y="198.0" text-anchor="middle" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="16" font-weight="520" fill="#64748B">Un mismo identificador enlaza solicitud, estado, responsable, mensajes, adjuntos e historial.</text>
+</svg>

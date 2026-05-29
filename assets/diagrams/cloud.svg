@@ -1,0 +1,160 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1240" height="390" viewBox="0 0 1240 390">
+
+<defs>
+  <filter id="shadow" x="-25%" y="-30%" width="150%" height="160%">
+    <feDropShadow dx="0" dy="8" stdDeviation="10" flood-color="#94A3B8" flood-opacity="0.13"/>
+  </filter>
+
+  <marker id="arrow" markerWidth="14" markerHeight="10" refX="12" refY="5" orient="auto">
+    <path d="M0,0 L14,5 L0,10 Z" fill="#2457D6"/>
+  </marker>
+</defs>
+
+<rect width="1240" height="390" fill="transparent"/>
+<rect x="28.0" y="14.0" width="810.0" height="174.0" rx="26.0" fill="#FFFFFF" stroke="#D8E2EE" stroke-width="1.1" filter="url(#shadow)"/>
+<rect x="48.0" y="32.0" width="56.0" height="56.0" rx="18.0" fill="#EEF4FF" stroke="#2457D6" stroke-width="1.1" />
+<g stroke="#2457D6" fill="none" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+<circle cx="65" cy="53" r="7"/>
+<circle cx="87" cy="53" r="7"/>
+<circle cx="76" cy="75" r="7"/>
+<path d="M 72 53 H 80"/>
+<path d="M 69 59 L 73 69"/>
+<path d="M 83 59 L 79 69"/>
+</g>
+<text x="122.0" y="54.0" text-anchor="start" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="19.5" font-weight="950" fill="#152238">Infraestructura</text>
+<text x="122.0" y="79.0" text-anchor="start" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="13.0" font-weight="700" fill="#2457D6">sigia-infra-azure</text>
+<rect x="122.0" y="102.0" width="116.0" height="72.0" rx="18.0" fill="#FFFFFF" stroke="#D8E2EE" stroke-width="1.05" filter="url(#shadow)"/>
+<rect x="132.0" y="115.0" width="38.0" height="38.0" rx="13.0" fill="#EEF4FF" stroke="#2457D6" stroke-width="1.0" />
+<g stroke="#2457D6" fill="none" stroke-width="2.0" stroke-linecap="round" stroke-linejoin="round">
+<circle cx="151.0" cy="132" r="16"/>
+<path d="M 151.0 116 V 148"/>
+<path d="M 135.0 132 H 167.0"/>
+<path d="M 140.0 121 C 146.0 127, 156.0 127, 162.0 121"/>
+<path d="M 140.0 143 C 146.0 137, 156.0 137, 162.0 143"/>
+</g>
+<text x="180.0" y="132.0" text-anchor="start" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="13.4" font-weight="900" fill="#152238">Branch</text>
+<text x="180.0" y="150.0" text-anchor="start" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="10.7" font-weight="540" fill="#64748B">dev · pre</text>
+<text x="180.0" y="164.0" text-anchor="start" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="10.7" font-weight="540" fill="#64748B">main</text>
+<line x1="243.0" y1="138.0" x2="305.0" y2="138.0" stroke="#2457D6" stroke-width="2.2" opacity="0.7" marker-end="url(#arrow)"/>
+<rect x="312.0" y="102.0" width="116.0" height="72.0" rx="18.0" fill="#FFFFFF" stroke="#D8E2EE" stroke-width="1.05" filter="url(#shadow)"/>
+<rect x="322.0" y="115.0" width="38.0" height="38.0" rx="13.0" fill="#F5F3FF" stroke="#7C3AED" stroke-width="1.0" />
+<g stroke="#7C3AED" fill="none" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+<path d="M 328.0 121 L 341.0 114 L 354.0 121 V 137 L 341.0 145 L 328.0 137 Z"/>
+<path d="M 341.0 114 V 130"/>
+<path d="M 328.0 121 L 341.0 130 L 354.0 121"/>
+<path d="M 341.0 130 V 145"/>
+</g>
+<text x="370.0" y="132.0" text-anchor="start" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="13.4" font-weight="900" fill="#152238">Plan</text>
+<text x="370.0" y="152.0" text-anchor="start" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="11.3" font-weight="540" fill="#64748B">validate</text>
+<line x1="433.0" y1="138.0" x2="495.0" y2="138.0" stroke="#2457D6" stroke-width="2.2" opacity="0.7" marker-end="url(#arrow)"/>
+<rect x="502.0" y="102.0" width="116.0" height="72.0" rx="18.0" fill="#FFFFFF" stroke="#D8E2EE" stroke-width="1.05" filter="url(#shadow)"/>
+<rect x="512.0" y="115.0" width="38.0" height="38.0" rx="13.0" fill="#ECFEFF" stroke="#0891B2" stroke-width="1.0" />
+<g stroke="#0891B2" fill="none" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+<path d="M 518.0 119 H 544.0 V 149 H 518.0 Z"/>
+<path d="M 523.0 127 H 539.0"/>
+<path d="M 523.0 135 H 539.0"/>
+<path d="M 523.0 143 H 534.0"/>
+</g>
+<text x="560.0" y="132.0" text-anchor="start" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="13.4" font-weight="900" fill="#152238">Review</text>
+<text x="560.0" y="152.0" text-anchor="start" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="11.3" font-weight="540" fill="#64748B">artifact</text>
+<line x1="623.0" y1="138.0" x2="685.0" y2="138.0" stroke="#2457D6" stroke-width="2.2" opacity="0.7" marker-end="url(#arrow)"/>
+<rect x="692.0" y="102.0" width="116.0" height="72.0" rx="18.0" fill="#FFFFFF" stroke="#D8E2EE" stroke-width="1.05" filter="url(#shadow)"/>
+<rect x="702.0" y="115.0" width="38.0" height="38.0" rx="13.0" fill="#ECFDF5" stroke="#0B8A63" stroke-width="1.0" />
+<g stroke="#0B8A63" fill="none" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+<path d="M 708.0 121 L 721.0 114 L 734.0 121 V 137 L 721.0 145 L 708.0 137 Z"/>
+<path d="M 721.0 114 V 130"/>
+<path d="M 708.0 121 L 721.0 130 L 734.0 121"/>
+<path d="M 721.0 130 V 145"/>
+</g>
+<text x="750.0" y="132.0" text-anchor="start" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="13.4" font-weight="900" fill="#152238">Apply</text>
+<text x="750.0" y="152.0" text-anchor="start" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="11.3" font-weight="540" fill="#64748B">Terraform</text>
+<rect x="28.0" y="202.0" width="810.0" height="174.0" rx="26.0" fill="#FFFFFF" stroke="#D8E2EE" stroke-width="1.1" filter="url(#shadow)"/>
+<rect x="48.0" y="220.0" width="56.0" height="56.0" rx="18.0" fill="#ECFDF5" stroke="#0B8A63" stroke-width="1.1" />
+<g stroke="#0B8A63" fill="none" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+<circle cx="65" cy="241" r="7"/>
+<circle cx="87" cy="241" r="7"/>
+<circle cx="76" cy="263" r="7"/>
+<path d="M 72 241 H 80"/>
+<path d="M 69 247 L 73 257"/>
+<path d="M 83 247 L 79 257"/>
+</g>
+<text x="122.0" y="242.0" text-anchor="start" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="19.5" font-weight="950" fill="#152238">Backend</text>
+<text x="122.0" y="267.0" text-anchor="start" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="13.0" font-weight="700" fill="#0B8A63">sigia-backend</text>
+<rect x="122.0" y="290.0" width="116.0" height="72.0" rx="18.0" fill="#FFFFFF" stroke="#D8E2EE" stroke-width="1.05" filter="url(#shadow)"/>
+<rect x="132.0" y="303.0" width="38.0" height="38.0" rx="13.0" fill="#F5F3FF" stroke="#7C3AED" stroke-width="1.0" />
+<g stroke="#7C3AED" fill="none" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+<path d="M 138.0 307 H 164.0 V 337 H 138.0 Z"/>
+<path d="M 143.0 315 H 159.0"/>
+<path d="M 143.0 323 H 159.0"/>
+<path d="M 143.0 331 H 154.0"/>
+</g>
+<text x="180.0" y="320.0" text-anchor="start" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="13.4" font-weight="900" fill="#152238">Tests</text>
+<text x="180.0" y="340.0" text-anchor="start" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="11.3" font-weight="540" fill="#64748B">Java 21</text>
+<line x1="243.0" y1="326.0" x2="257.5" y2="326.0" stroke="#2457D6" stroke-width="2.2" opacity="0.7" marker-end="url(#arrow)"/>
+<rect x="264.5" y="290.0" width="116.0" height="72.0" rx="18.0" fill="#FFFFFF" stroke="#D8E2EE" stroke-width="1.05" filter="url(#shadow)"/>
+<rect x="274.5" y="303.0" width="38.0" height="38.0" rx="13.0" fill="#ECFEFF" stroke="#0891B2" stroke-width="1.0" />
+<g stroke="#0891B2" fill="none" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+<path d="M 280.5 307 H 306.5 V 337 H 280.5 Z"/>
+<path d="M 285.5 315 H 301.5"/>
+<path d="M 285.5 323 H 301.5"/>
+<path d="M 285.5 331 H 296.5"/>
+</g>
+<text x="322.5" y="320.0" text-anchor="start" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="13.4" font-weight="900" fill="#152238">Jar</text>
+<text x="322.5" y="340.0" text-anchor="start" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="11.3" font-weight="540" fill="#64748B">Maven</text>
+<line x1="385.5" y1="326.0" x2="400.0" y2="326.0" stroke="#2457D6" stroke-width="2.2" opacity="0.7" marker-end="url(#arrow)"/>
+<rect x="407.0" y="290.0" width="116.0" height="72.0" rx="18.0" fill="#FFFFFF" stroke="#D8E2EE" stroke-width="1.05" filter="url(#shadow)"/>
+<rect x="417.0" y="303.0" width="38.0" height="38.0" rx="13.0" fill="#FFF7ED" stroke="#C87422" stroke-width="1.0" />
+<g stroke="#C87422" fill="none" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+<rect x="421.0" y="317" width="8" height="8" rx="1"/>
+<rect x="431.0" y="317" width="8" height="8" rx="1"/>
+<rect x="441.0" y="317" width="8" height="8" rx="1"/>
+<rect x="431.0" y="307" width="8" height="8" rx="1"/>
+<path d="M 419.0 329 H 453.0 C 450.0 338, 441.0 342, 433.0 340 C 427.0 339, 422.0 335, 419.0 329 Z"/>
+<path d="M 450.0 323 C 454.0 323, 456.0 325, 456.0 328"/>
+</g>
+<text x="465.0" y="320.0" text-anchor="start" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="13.4" font-weight="900" fill="#152238">Docker</text>
+<text x="465.0" y="340.0" text-anchor="start" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="11.3" font-weight="540" fill="#64748B">image</text>
+<line x1="528.0" y1="326.0" x2="542.5" y2="326.0" stroke="#2457D6" stroke-width="2.2" opacity="0.7" marker-end="url(#arrow)"/>
+<rect x="549.5" y="290.0" width="116.0" height="72.0" rx="18.0" fill="#FFFFFF" stroke="#D8E2EE" stroke-width="1.05" filter="url(#shadow)"/>
+<rect x="559.5" y="303.0" width="38.0" height="38.0" rx="13.0" fill="#EEF4FF" stroke="#2457D6" stroke-width="1.0" />
+<g stroke="#2457D6" fill="none" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+<rect x="563.5" y="307" width="30" height="30" rx="6"/>
+<path d="M 570.5 317 H 586.5"/>
+<path d="M 570.5 325 H 586.5"/>
+<path d="M 570.5 333 H 580.5"/>
+</g>
+<text x="607.5" y="320.0" text-anchor="start" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="13.4" font-weight="900" fill="#152238">ACR</text>
+<text x="607.5" y="340.0" text-anchor="start" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="11.3" font-weight="540" fill="#64748B">push</text>
+<line x1="670.5" y1="326.0" x2="685.0" y2="326.0" stroke="#2457D6" stroke-width="2.2" opacity="0.7" marker-end="url(#arrow)"/>
+<rect x="692.0" y="290.0" width="116.0" height="72.0" rx="18.0" fill="#FFFFFF" stroke="#D8E2EE" stroke-width="1.05" filter="url(#shadow)"/>
+<rect x="702.0" y="303.0" width="38.0" height="38.0" rx="13.0" fill="#ECFDF5" stroke="#0B8A63" stroke-width="1.0" />
+<g stroke="#0B8A63" fill="none" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+<rect x="706.0" y="307" width="30" height="30" rx="7"/>
+<path d="M 713.0 321 L 719.0 327 L 730.0 315"/>
+</g>
+<text x="750.0" y="320.0" text-anchor="start" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="13.4" font-weight="900" fill="#152238">App</text>
+<text x="750.0" y="340.0" text-anchor="start" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="11.3" font-weight="540" fill="#64748B">restart</text>
+<rect x="885.0" y="58.0" width="330.0" height="238.0" rx="28.0" fill="#EEF4FF" stroke="#2457D6" stroke-width="1.3" filter="url(#shadow)"/>
+<rect x="909.0" y="82.0" width="60.0" height="60.0" rx="18.0" fill="#FFFFFF" stroke="#2457D6" stroke-width="1.1" />
+<g stroke="#2457D6" fill="none" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+<path d="M 927 124 H 953 C 958 124, 961 120, 961 116 C 961 111, 957 107, 952 107 C 950 99, 943 95, 936 98 C 931 100, 928 104, 927 109 C 922 110, 919 114, 919 118 C 919 122, 923 124, 927 124 Z"/>
+</g>
+<text x="985.0" y="106.0" text-anchor="start" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="22" font-weight="950" fill="#152238">Azure Runtime</text>
+<text x="985.0" y="132.0" text-anchor="start" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="13.2" font-weight="540" fill="#64748B">servicios por entorno</text>
+<rect x="913.0" y="170.0" width="112.0" height="32.0" rx="16.0" fill="#FFFFFF" stroke="#2457D6" stroke-width="1.0" />
+<text x="969.0" y="191.0" text-anchor="middle" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="12.4" font-weight="800" fill="#2457D6">App Service</text>
+<rect x="1039.0" y="170.0" width="104.0" height="32.0" rx="16.0" fill="#FFFFFF" stroke="#C87422" stroke-width="1.0" />
+<text x="1091.0" y="191.0" text-anchor="middle" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="12.4" font-weight="800" fill="#C87422">Azure SQL</text>
+<rect x="913.0" y="212.0" width="78.0" height="32.0" rx="16.0" fill="#FFFFFF" stroke="#0891B2" stroke-width="1.0" />
+<text x="952.0" y="233.0" text-anchor="middle" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="12.4" font-weight="800" fill="#0891B2">Blob</text>
+<rect x="1005.0" y="212.0" width="106.0" height="32.0" rx="16.0" fill="#FFFFFF" stroke="#0B8A63" stroke-width="1.0" />
+<text x="1058.0" y="233.0" text-anchor="middle" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="12.4" font-weight="800" fill="#0B8A63">Key Vault</text>
+<rect x="1123.0" y="212.0" width="88.0" height="32.0" rx="16.0" fill="#FFFFFF" stroke="#7C3AED" stroke-width="1.0" />
+<text x="1167.0" y="233.0" text-anchor="middle" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="12.4" font-weight="800" fill="#7C3AED">Insights</text>
+<rect x="882.0" y="318.0" width="104.0" height="32.0" rx="16.0" fill="#EEF4FF" stroke="#2457D6" stroke-width="1.0" />
+<text x="934.0" y="339.0" text-anchor="middle" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="11.2" font-weight="850" fill="#2457D6">develop → dev</text>
+<rect x="998.0" y="318.0" width="104.0" height="32.0" rx="16.0" fill="#F5F3FF" stroke="#7C3AED" stroke-width="1.0" />
+<text x="1050.0" y="339.0" text-anchor="middle" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="11.2" font-weight="850" fill="#7C3AED">pre → pre</text>
+<rect x="1114.0" y="318.0" width="104.0" height="32.0" rx="16.0" fill="#ECFDF5" stroke="#0B8A63" stroke-width="1.0" />
+<text x="1166.0" y="339.0" text-anchor="middle" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="11.2" font-weight="850" fill="#0B8A63">main → pro</text>
+</svg>

@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>SIGIA — Defensa PFC</title>
+<link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+<div id="progress"></div>
+
+<main id="deck">
+
+  <section class="slide active cover-slide">
+    <div class="topbar"><strong>Defensa PFC</strong><span>01 · SIGIA</span></div>
+
+    <div class="content cover-content">
+      <div class="cover-block">
+        <div class="kicker">Proyecto final</div>
+
+        <h1><span class="accent">SIGIA</span></h1>
+
+        <p class="lead cover-lead">
+          Sistema Integral de Gestión de Incidencias y Asistencia.
+        </p>
+
+        <div class="pill-row cover-pills">
+          <span class="pill">App Android nativa</span>
+          <span class="pill">API REST Spring Boot</span>
+          <span class="pill">Azure · Terraform · DevOps</span>
+        </div>
+
+        <div class="cover-line"></div>
+
+        <p class="small cover-author">
+          Alejandro Serrano Ortega · Desarrollo de Aplicaciones Multiplataforma
+        </p>
+      </div>
+    </div>
+
+    <div class="footer"><span></span><span></span></div>
+
+    <aside class="speaker-note">
+      Buenas, soy Alejandro Serrano Ortega y voy a presentar SIGIA. Es una plataforma para gestionar incidencias, formada por una app Android, una API REST y una infraestructura cloud en Azure. La parte principal que voy a enseñar es la app, pero lo importante es que no es una maqueta: consume un backend real y está preparada para desplegarse en cloud.
+    </aside>
+  </section>
+
+  <section class="slide">
+    <div class="topbar"><strong>Problema</strong><span>02 · Contexto</span></div>
+    <div class="content two-wide-left">
+      <div>
+        <div class="kicker">Punto de partida</div>
+        <h2>El problema no es registrar una incidencia. <span class="accent">Es no perder el contexto.</span></h2>
+        <p class="lead">Cuando una incidencia se reparte entre correos, mensajes, capturas y hojas de cálculo, el seguimiento depende demasiado de la memoria de las personas.</p>
+        <div class="cards problem-cards">
+          <div class="card"><div class="nummark">1</div><h3>Información dispersa</h3><p>Datos y evidencias repartidos en varios canales.</p></div>
+          <div class="card"><div class="nummark">2</div><h3>Responsable poco claro</h3><p>No siempre queda registrado quién atiende cada caso.</p></div>
+          <div class="card"><div class="nummark">3</div><h3>Sin trazabilidad</h3><p>Cuesta reconstruir qué ocurrió y cuándo.</p></div>
+        </div>
+      </div>
+        <div class="media with-image">
+          <img 
+            class="slot-img" 
+            src="assets/diagrams/problema_solucion.svg" 
+            alt="Diagrama problema-solución de SIGIA"
+          >
+        </div>
+      </div>
+    </div>
+    <div class="footer"><span></span><span></span></div>
+    <aside class="speaker-note">El problema que resuelve SIGIA es muy común: incidencias que empiezan en un correo, continúan por mensajes y acaban con capturas o documentos sueltos. Eso hace que se pierda contexto. SIGIA intenta centralizar ese flujo para que cada incidencia tenga estado, responsable, mensajes, adjuntos e historial.</aside>
+  </section>
+
+  <section class="slide">
+    <div class="topbar"><strong>Solución</strong><span>03 · Ciclo de vida</span></div>
+    <div class="content">
+      <div>
+        <div class="kicker">Qué construye SIGIA</div>
+        <h2>Una plataforma para seguir una incidencia <span class="accent">desde que nace hasta que se cierra.</span></h2>
+        <div class="flow">
+          <div class="flow-step"><div class="label">Crear</div><p>Alta de la solicitud desde Android, con modo manual o asistido.</p></div>
+          <div class="flow-step"><div class="label">Asignar</div><p>Equipo, técnico, prioridad, estado y responsable.</p></div>
+          <div class="flow-step"><div class="label">Trabajar</div><p>Mensajes, adjuntos, cambios de estado e historial.</p></div>
+          <div class="flow-step"><div class="label">Cerrar</div><p>Resolución, cierre y trazabilidad final del caso.</p></div>
+        </div>
+          <div class="media small-media with-image" style="margin-top:22px; min-height:190px; box-shadow:none;">
+            <img
+              class="slot-img"
+              src="assets/diagrams/trazabilidad.svg"
+              alt="Diagrama de trazabilidad del ciclo de vida de una incidencia en SIGIA"
+            >
+          </div>
+        <div class="quote-box"><p>La app es la entrada del usuario; el backend decide y registra; Azure sostiene los datos, los adjuntos y el despliegue.</p></div>
+      </div>
+    </div>
+    <div class="footer"><span></span><span></span></div>
+    <aside class="speaker-note">La solución se centra en dar un ciclo de vida claro. Una incidencia se crea, se clasifica, se asigna, se trabaja con mensajes y adjuntos, cambia de estado y finalmente se resuelve o se cierra. La app es el punto de entrada, pero la lógica y los permisos están en el backend.</aside>
+  </section>
+
+  <section class="slide">
+    <div class="topbar"><strong>App Android</strong><span>04 · Producto</span></div>
+    <div class="content two">
+      <div>
+        <div class="kicker">La parte visible</div>
+        <h2>La app es la parte que usa el usuario, <span class="accent">pero está conectada a todo el sistema.</span></h2>
+        <div class="list">
+          <div class="list-item"><span class="dot-num">1</span><span><b>Login real</b> contra backend, token JWT y recuperación de perfil con rol y equipo.</span></div>
+          <div class="list-item"><span class="dot-num">2</span><span><b>Sesión persistente</b> con DataStore para no depender de un flujo manual cada vez.</span></div>
+          <div class="list-item"><span class="dot-num">3</span><span><b>Navegación por rol</b>: usuario final, técnico y manager.</span></div>
+          <div class="list-item"><span class="dot-num">4</span><span><b>Gestión completa</b>: listado, creación, detalle, mensajes, adjuntos, historial y notificaciones.</span></div>
+        </div>
+      </div>
+        <div class="phone-row featured">
+          <div class="phone-slot main-shot with-image">
+            <img
+              class="slot-img"
+              src="assets/img/Login.jpeg"
+              alt="Pantalla de login de SIGIA"
+            >
+          </div>
+
+          <div class="phone-slot with-image">
+            <img
+              class="slot-img"
+              src="assets/img/Listado.jpeg"
+              alt="Listado de incidencias de SIGIA"
+            >
+          </div>
+
+          <div class="phone-slot with-image">
+            <img
+              class="slot-img"
+              src="assets/img/Detalle.jpeg"
+              alt="Detalle de incidencia de SIGIA"
+            >
+          </div>
+      </div>
+    </div>
+    <div class="footer"><span></span><span></span></div>
+    <aside class="speaker-note">La app es lo que más quiero enseñar. Tiene login real, guarda sesión, redirige según rol y consume datos reales del backend. No está hardcodeada para enseñar pantallas: trabaja con incidencias, catálogos, mensajes, adjuntos y notificaciones.</aside>
+  </section>
+
+  <section class="slide">
+      <div class="topbar"><strong>Roles</strong><span>05 · Experiencia por perfil</span></div>
+
+      <div class="content">
+        <div>
+          <div class="kicker">Cada usuario ve lo que necesita</div>
+          <h2>Tres perfiles principales, <span class="accent">un mismo sistema.</span></h2>
+
+          <div class="cards" style="margin-top:30px;">
+            <div class="card soft-green">
+              <div class="num" style="color:var(--green);">Usuario final</div>
+              <h3>Crea y consulta</h3>
+              <p>Registra incidencias, revisa estado, añade mensajes, adjuntos y consulta notificaciones.</p>
+            </div>
+
+            <div class="card soft-blue">
+              <div class="num">Técnico</div>
+              <h3>Trabaja y resuelve</h3>
+              <p>Consulta incidencias asignadas o pendientes, toma casos, cambia estados y documenta actuaciones.</p>
+            </div>
+
+            <div class="card soft-amber">
+              <div class="num" style="color:var(--amber);">Manager</div>
+              <h3>Supervisa y coordina</h3>
+              <p>Revisa incidencias de equipo, asigna técnicos, ajusta prioridades y cierra casos resueltos.</p>
+            </div>
+          </div>
+
+          <div class="quote-box" style="margin-top:34px; max-width:760px;">
+            <p>Android adapta la interfaz según el perfil, pero cada operación vuelve a validarse en el backend según rol, contexto y permisos.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="footer"><span></span><span></span></div>
+
+      <aside class="speaker-note">
+        SIGIA diferencia usuario final, técnico y manager. La app cambia lo que enseña, pero la seguridad no se basa solo en ocultar botones. Cada operación vuelve a validarse en el backend según rol y contexto.
+      </aside>
+    </section>
+    <section class="slide">
+    <div class="topbar"><strong>Demo</strong><span>06 · App en funcionamiento</span></div>
+
+    <div class="content demo-layout">
+      <div>
+        <div class="kicker">Cambio a la App</div>
+        <h2>Un vistazo a SIGIA.</h2>
+
+        <div class="demo-checks">
+          <div class="demo-check">
+            <span class="mark">1</span>
+            <div>
+              <b>Sesión y rol</b>
+              <span>Login, recuperación del perfil y redirección a la vista correspondiente.</span>
+            </div>
+          </div>
+
+          <div class="demo-check">
+            <span class="mark">2</span>
+            <div>
+              <b>Gestión de incidencia</b>
+              <span>Listado, filtros, creación y pantalla de detalle.</span>
+            </div>
+          </div>
+
+          <div class="demo-check">
+            <span class="mark">3</span>
+            <div>
+              <b>Trazabilidad</b>
+              <span>Mensajes, adjuntos, historial y notificaciones internas.</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="demo-video-pair">
+        <div class="demo-video-card">
+          <video
+            class="demo-video"
+            src="assets/video/demo.mp4"
+            autoplay
+            muted
+            loop
+            playsinline
+          ></video>
+        </div>
+
+        <div class="demo-video-card">
+          <video
+            class="demo-video"
+            src="assets/video/demo2.mp4"
+            autoplay
+            muted
+            loop
+            playsinline
+          ></video>
+        </div>
+      </div>
+    </div>
+
+    <div class="footer"><span></span><span></span></div>
+
+    <aside class="speaker-note">
+      Ahora paso a la demo. Voy a enseñar tres cosas: primero que el login y el rol funcionan; después el flujo de incidencias; y por último la trazabilidad con mensajes, adjuntos, historial y notificaciones.
+    </aside>
+  </section>
+
+  <section class="slide">
+    <div class="topbar"><strong>Backend</strong><span>07 · Qué sostiene la app</span></div>
+    <div class="content two">
+      <div>
+        <div class="kicker">Después de la demo</div>
+        <h2>La app no accede directamente a datos: <span class="accent">todo pasa por la API.</span></h2>
+        <p class="lead">El backend centraliza autenticación, permisos, lógica de negocio, persistencia y comunicación con servicios cloud.</p>
+        <div class="list">
+          <div class="list-item"><span class="dot-num">A</span><span><b>Spring Boot</b> con controladores, servicios, repositorios, entidades y DTOs.</span></div>
+          <div class="list-item"><span class="dot-num">B</span><span><b>JWT + BCrypt</b> para autenticación y almacenamiento seguro de contraseñas.</span></div>
+          <div class="list-item"><span class="dot-num">C</span><span><b>Flyway</b> para migraciones y datos iniciales versionados.</span></div>
+        </div>
+      </div>
+      <div class="arch-visual">
+        <div class="arch-track">
+          <div class="arch-node"><b>Android</b><span>Retrofit, OkHttp, DataStore y pantallas por rol.</span></div>
+          <div class="arch-arrow">→</div>
+          <div class="arch-node"><b>API REST</b><span>Autenticación, autorización, reglas de negocio y DTOs.</span></div>
+          <div class="arch-arrow">→</div>
+          <div class="arch-node"><b>Datos</b><span>Azure SQL para entidades y Blob Storage para adjuntos.</span></div>
+        </div>
+          <div class="media with-image">
+            <img
+              class="slot-img"
+              src="assets/diagrams/backend-gate.svg"
+              alt="Diagrama del backend como punto de control de SIGIA"
+            >
+          </div>
+      </div>
+    </div>
+    <div class="footer"><span></span><span></span></div>
+    <aside class="speaker-note">Por debajo, el backend es el centro del sistema. La app no toca la base de datos ni el almacenamiento. Todo pasa por la API, que valida token, rol, contexto y permisos antes de ejecutar cualquier operación.</aside>
+  </section>
+
+  <section class="slide">
+    <div class="topbar"><strong>Cloud & DevOps</strong><span>08 · Despliegue</span></div>
+    <div class="content two-wide-left">
+      <div>
+        <div class="kicker">Infraestructura</div>
+        <h2>El proyecto no depende de un entorno local.</h2>
+        <p class="lead">La infraestructura está definida como código y el backend se despliega como contenedor sobre Azure.</p>
+        <div class="split-box">
+          <div class="card"><div class="num">Azure</div><h3>Servicios principales</h3><p>App Service, Azure SQL, Blob Storage, Key Vault, ACR, Application Insights y Log Analytics.</p></div>
+          <div class="card"><div class="num">DevOps</div><h3>Automatización</h3><p>Terraform, estado remoto, pipelines, build Docker, publicación en ACR y despliegue.</p></div>
+        </div>
+      </div>
+        <div class="media with-image">
+          <img
+            class="slot-img"
+            src="assets/diagrams/cloud.svg"
+            alt="Diagrama cloud y DevOps de SIGIA"
+          >
+        </div>
+    </div>
+    <div class="footer"><span></span><span></span></div>
+    <aside class="speaker-note">En cloud, el backend se empaqueta como Docker, se publica en ACR y se ejecuta en App Service. Los datos van a Azure SQL, los adjuntos a Blob Storage y los secretos a Key Vault. Terraform y Azure DevOps permiten que la infraestructura y el despliegue sean más reproducibles.</aside>
+  </section>
+
+  <section class="slide">
+    <div class="topbar"><strong>Validación</strong><span>09 · Qué queda demostrado</span></div>
+    <div class="content two">
+      <div>
+        <div class="kicker">Qué queda demostrado</div>
+        <h2>Funciona como sistema integrado, no como piezas aisladas.</h2>
+        <div class="list">
+          <div class="list-item"><span class="dot-num">✓</span><span><b>App conectada a API real</b>: login, sesión, perfiles, incidencias, mensajes, adjuntos e historial.</span></div>
+          <div class="list-item"><span class="dot-num">✓</span><span><b>Backend desplegable</b>: tests, Docker, migraciones y endpoints principales.</span></div>
+          <div class="list-item"><span class="dot-num">✓</span><span><b>Infraestructura cloud</b>: recursos Azure definidos con Terraform y pipelines.</span></div>
+        </div>
+      </div>
+      <div>
+        <div class="kicker" style="color:var(--amber);">Mejoras futuras</div>
+        <div class="cards" style="grid-template-columns:1fr;">
+          <div class="card soft-amber"><h3>Administración visual completa</h3><p>El rol admin existe en backend, pero el módulo visual queda como evolución.</p></div>
+          <div class="card soft-amber"><h3>Push notifications</h3><p>Actualmente son notificaciones internas; Firebase queda como mejora.</p></div>
+          <div class="card soft-amber"><h3>Más endurecimiento cloud</h3><p>ACR privado, proxy backend para adjuntos, más observabilidad y más pruebas automatizadas.</p></div>
+        </div>
+      </div>
+    </div>
+    <div class="footer"><span></span><span></span></div>
+    <aside class="speaker-note">También es importante decir lo que no está cerrado. El admin visual completo, las push notifications o un proxy backend para cerrar completamente Blob Storage quedan como mejoras futuras. Eso no invalida el proyecto: deja claro el alcance real.</aside>
+  </section>
+
+  <section class="slide">
+    <div class="topbar"><strong>Cierre</strong><span>10 · Conclusión</span></div>
+    <div class="content center">
+      <div>
+        <div class="kicker">Conclusión</div>
+        <h2>SIGIA no es solo una app.<span class="accent">Es una plataforma completa.</span></h2>
+        <p class="lead" style="margin-left:auto;margin-right:auto;">Centraliza incidencias, diferencia roles, conserva historial y conecta Android, backend y cloud en una solución integrada.</p>
+        <div class="final-grid">
+          <div class="final-card"><b>App Android</b><span>Cliente real con login, roles, incidencias, adjuntos, mensajes e historial.</span></div>
+          <div class="final-card"><b>API REST</b><span>Backend con autenticación, autorización, lógica de negocio y persistencia.</span></div>
+          <div class="final-card"><b>Azure + DevOps</b><span>Infraestructura automatizada, contenedor, pipelines, secretos y observabilidad.</span></div>
+        </div>
+        <p class="small" style="margin-top:40px;">Muchas gracias · Alejandro Serrano Ortega</p>
+      </div>
+    </div>
+    <div class="footer"><span></span><span></span></div>
+    <aside class="speaker-note">Como conclusión, SIGIA cumple el objetivo: una plataforma propia de gestión de incidencias con app Android, backend REST e infraestructura cloud. No es solo una maqueta visual: la app consume una API real, el backend aplica reglas y permisos, y la infraestructura permite desplegar la solución.</aside>
+  </section>
+
+</main>
+
+<nav id="nav" aria-label="Navegación de diapositivas">
+  <button class="nav-btn" id="prev" title="Anterior">‹</button>
+  <span id="counter">1 / 10</span>
+  <button class="nav-btn" id="next" title="Siguiente">›</button>
+</nav>
+
+<div id="notes"></div>
+
+<script src="js/slides.js"></script>
+</body>
+</html>

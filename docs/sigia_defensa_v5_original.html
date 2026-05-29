@@ -1,0 +1,1189 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>SIGIA — Defensa PFC · V5</title>
+<style>
+  :root {
+    --paper: #f7f4ee;
+    --paper-2: #efe9dd;
+    --ink: #172033;
+    --muted: #667085;
+    --soft: #d8d2c6;
+    --line: rgba(23, 32, 51, 0.13);
+    --blue: #1f4f8f;
+    --blue-2: #346fb5;
+    --blue-soft: #e6eef8;
+    --green: #256f4d;
+    --green-soft: #e8f2ec;
+    --amber: #8a5b13;
+    --amber-soft: #f5ead5;
+    --white: #ffffff;
+    --shadow: 0 20px 60px rgba(23, 32, 51, 0.10);
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    height: 100vh;
+    overflow: hidden;
+    background: var(--paper);
+    color: var(--ink);
+    font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif;
+  }
+
+  body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    background:
+      linear-gradient(90deg, rgba(31,79,143,0.035) 1px, transparent 1px),
+      linear-gradient(rgba(31,79,143,0.035) 1px, transparent 1px);
+    background-size: 40px 40px;
+    pointer-events: none;
+  }
+
+  #progress {
+    position: fixed;
+    top: 0;
+    left: 0;
+    height: 4px;
+    background: var(--blue);
+    width: 0;
+    z-index: 50;
+    transition: width .35s ease;
+  }
+
+  #deck {
+    position: relative;
+    width: 100vw;
+    height: 100vh;
+  }
+
+  .slide {
+    position: absolute;
+    inset: 0;
+    padding: 56px 72px;
+    display: grid;
+    grid-template-rows: auto 1fr auto;
+    opacity: 0;
+    transform: translateX(18px);
+    transition: opacity .38s ease, transform .38s ease;
+    pointer-events: none;
+  }
+
+  .slide.active {
+    opacity: 1;
+    transform: translateX(0);
+    pointer-events: all;
+  }
+
+  .topbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    color: var(--muted);
+    font-size: 12px;
+    letter-spacing: .08em;
+    text-transform: uppercase;
+    margin-bottom: 28px;
+  }
+
+  .topbar strong { color: var(--blue); font-weight: 800; }
+
+  .content {
+    display: grid;
+    gap: 32px;
+    align-items: center;
+  }
+
+  .content.two {
+    grid-template-columns: minmax(0, 0.95fr) minmax(360px, 1.05fr);
+  }
+
+  .content.two-wide-left {
+    grid-template-columns: minmax(420px, 1.15fr) minmax(0, 0.85fr);
+  }
+
+  .content.center {
+    place-items: center;
+    text-align: center;
+  }
+
+  h1 {
+    font-size: clamp(52px, 7vw, 104px);
+    line-height: .92;
+    letter-spacing: -0.07em;
+    font-weight: 850;
+    color: var(--ink);
+  }
+
+  h1 .accent, h2 .accent { color: var(--blue); }
+
+  h2 {
+    font-size: clamp(38px, 5vw, 70px);
+    line-height: .98;
+    letter-spacing: -0.055em;
+    font-weight: 820;
+    max-width: 920px;
+  }
+
+  h3 {
+    font-size: 22px;
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+    margin-bottom: 10px;
+  }
+
+  .lead {
+    color: var(--muted);
+    font-size: clamp(18px, 1.65vw, 24px);
+    line-height: 1.45;
+    margin-top: 22px;
+    max-width: 760px;
+  }
+
+  .small {
+    color: var(--muted);
+    font-size: 14px;
+    line-height: 1.6;
+  }
+
+  .kicker {
+    display: inline-flex;
+    gap: 8px;
+    align-items: center;
+    color: var(--blue);
+    font-size: 13px;
+    font-weight: 800;
+    letter-spacing: .11em;
+    text-transform: uppercase;
+    margin-bottom: 18px;
+  }
+
+  .kicker::before {
+    content: "";
+    width: 34px;
+    height: 2px;
+    background: var(--blue);
+    border-radius: 99px;
+  }
+
+  .pill-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 26px;
+  }
+
+  .pill {
+    border: 1px solid var(--line);
+    background: rgba(255,255,255,.6);
+    border-radius: 999px;
+    padding: 10px 14px;
+    font-size: 14px;
+    color: var(--ink);
+    font-weight: 650;
+  }
+
+  .cards {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 16px;
+  }
+
+  .card {
+    background: rgba(255,255,255,.72);
+    border: 1px solid var(--line);
+    border-radius: 22px;
+    padding: 24px;
+    box-shadow: 0 12px 36px rgba(23,32,51,.06);
+  }
+
+  .card.soft-blue { background: var(--blue-soft); border-color: rgba(31,79,143,.18); }
+  .card.soft-green { background: var(--green-soft); border-color: rgba(37,111,77,.16); }
+  .card.soft-amber { background: var(--amber-soft); border-color: rgba(138,91,19,.14); }
+
+  .card .num {
+    font-size: 13px;
+    font-weight: 850;
+    letter-spacing: .1em;
+    text-transform: uppercase;
+    color: var(--blue);
+    margin-bottom: 14px;
+  }
+
+  .problem-cards {
+    margin-top: 30px;
+    align-items: stretch;
+  }
+
+  .problem-cards .card {
+    min-height: 184px;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    gap: 10px;
+  }
+
+  .nummark {
+    width: 40px;
+    height: 40px;
+    border-radius: 14px;
+    background: var(--blue-soft);
+    border: 1px solid rgba(31,79,143,.18);
+    color: var(--blue);
+    display: grid;
+    place-items: center;
+    font-size: 18px;
+    font-weight: 850;
+    margin-bottom: 6px;
+  }
+
+  .demo-card-clean {
+    min-height: 420px;
+    border-radius: 34px;
+    background: rgba(255,255,255,.78);
+    border: 1px solid var(--line);
+    box-shadow: var(--shadow);
+    padding: 34px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+
+  .demo-card-clean .demo-kicker {
+    color: var(--blue);
+    font-weight: 850;
+    font-size: 13px;
+    letter-spacing: .12em;
+    text-transform: uppercase;
+  }
+
+  .demo-card-clean .demo-main {
+    font-size: clamp(36px, 5vw, 66px);
+    line-height: .94;
+    letter-spacing: -.06em;
+    font-weight: 850;
+    color: var(--ink);
+  }
+
+  .demo-card-clean .demo-sub {
+    color: var(--muted);
+    font-size: 17px;
+    line-height: 1.45;
+    max-width: 420px;
+  }
+
+  .demo-checks {
+    display: grid;
+    gap: 12px;
+    margin-top: 28px;
+    max-width: 720px;
+  }
+
+  .demo-check {
+    display: grid;
+    grid-template-columns: 42px 1fr;
+    gap: 14px;
+    align-items: start;
+    padding: 16px 18px;
+    background: rgba(255,255,255,.72);
+    border: 1px solid var(--line);
+    border-radius: 20px;
+  }
+
+  .demo-check .mark {
+    width: 42px;
+    height: 42px;
+    border-radius: 14px;
+    background: var(--ink);
+    color: white;
+    display: grid;
+    place-items: center;
+    font-weight: 850;
+  }
+
+  .demo-check b { display:block; margin-bottom: 4px; }
+  .demo-check span { color: var(--muted); font-size: 15px; line-height: 1.45; }
+
+  .card p {
+    color: var(--muted);
+    font-size: 16px;
+    line-height: 1.55;
+  }
+
+  .list {
+    display: grid;
+    gap: 13px;
+    margin-top: 26px;
+  }
+
+  .list-item {
+    display: grid;
+    grid-template-columns: 34px 1fr;
+    gap: 14px;
+    align-items: start;
+    font-size: 17px;
+    line-height: 1.45;
+    color: var(--muted);
+  }
+
+  .list-item b { color: var(--ink); }
+
+  .dot-num {
+    width: 34px;
+    height: 34px;
+    border-radius: 12px;
+    background: var(--blue);
+    color: white;
+    display: grid;
+    place-items: center;
+    font-size: 14px;
+    font-weight: 800;
+  }
+
+
+
+  /* ── INTENTIONAL VISUAL PLACEHOLDERS ── */
+  .visual-system {
+    width: 100%;
+    display: grid;
+    gap: 16px;
+  }
+
+  .before-after {
+    width: 100%;
+    display: grid;
+    grid-template-columns: 1fr 54px 1fr;
+    gap: 14px;
+    align-items: center;
+  }
+
+  .visual-panel {
+    min-height: 310px;
+    background: rgba(255,255,255,.74);
+    border: 1px solid var(--line);
+    border-radius: 26px;
+    padding: 22px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    box-shadow: 0 12px 36px rgba(23,32,51,.06);
+  }
+
+  .visual-panel h4 {
+    font-size: 13px;
+    text-transform: uppercase;
+    letter-spacing: .12em;
+    color: var(--muted);
+    margin-bottom: 16px;
+  }
+
+  .visual-panel.after h4 { color: var(--blue); }
+
+  .channel-stack {
+    display: grid;
+    gap: 10px;
+  }
+
+  .channel {
+    border: 1px solid var(--line);
+    background: rgba(247,244,238,.88);
+    border-radius: 16px;
+    padding: 13px 14px;
+    font-weight: 750;
+    color: var(--ink);
+    font-size: 15px;
+  }
+
+  .arrow-mid {
+    width: 54px;
+    height: 54px;
+    border-radius: 50%;
+    background: var(--ink);
+    color: white;
+    display: grid;
+    place-items: center;
+    font-size: 24px;
+    font-weight: 900;
+    box-shadow: 0 14px 28px rgba(23,32,51,.18);
+  }
+
+  .case-card {
+    border-radius: 22px;
+    background: linear-gradient(180deg, #fff, var(--blue-soft));
+    border: 1px solid rgba(31,79,143,.20);
+    padding: 18px;
+    display: grid;
+    gap: 12px;
+  }
+
+  .case-card .case-title {
+    font-size: 20px;
+    font-weight: 850;
+    letter-spacing: -.02em;
+    color: var(--ink);
+  }
+
+  .case-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .mini-badge {
+    border-radius: 999px;
+    background: white;
+    border: 1px solid rgba(31,79,143,.18);
+    padding: 7px 10px;
+    font-size: 12px;
+    color: var(--blue);
+    font-weight: 800;
+  }
+
+  .visual-note {
+    color: var(--muted);
+    font-size: 13px;
+    line-height: 1.45;
+    text-align: center;
+  }
+
+  .phone-row.featured {
+    grid-template-columns: 1.05fr .95fr .95fr;
+    align-items: center;
+  }
+
+  .phone-slot {
+    position: relative;
+    overflow: hidden;
+  }
+
+  .phone-slot::before {
+    content: "";
+    position: absolute;
+    top: 16px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 46px;
+    height: 5px;
+    background: rgba(23,32,51,.14);
+    border-radius: 99px;
+  }
+
+  .phone-slot.main-shot {
+    min-height: 390px;
+    border-color: rgba(31,79,143,.28);
+    box-shadow: var(--shadow);
+  }
+
+  .slot-title {
+    display: block;
+    color: var(--ink);
+    font-weight: 850;
+    font-size: 17px;
+    margin-bottom: 8px;
+  }
+
+  .slot-desc {
+    display: block;
+    font-size: 13px;
+    line-height: 1.45;
+    color: var(--muted);
+  }
+
+  .role-map {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0,1fr));
+    gap: 14px;
+    margin-top: 18px;
+  }
+
+  .role-path {
+    border-radius: 22px;
+    background: rgba(255,255,255,.76);
+    border: 1px solid var(--line);
+    padding: 18px;
+    min-height: 160px;
+  }
+
+  .role-path strong {
+    display: block;
+    margin-bottom: 14px;
+    font-size: 17px;
+  }
+
+  .role-path span {
+    display: block;
+    color: var(--muted);
+    font-size: 14px;
+    line-height: 1.45;
+  }
+
+  .demo-stage {
+    margin-top: 34px;
+    width: min(960px, 90vw);
+    border-radius: 34px;
+    background: var(--ink);
+    color: white;
+    padding: 34px;
+    box-shadow: var(--shadow);
+  }
+
+  .demo-stage .demo-title {
+    font-size: clamp(32px, 4vw, 58px);
+    letter-spacing: -.05em;
+    font-weight: 850;
+    line-height: 1;
+    margin-bottom: 22px;
+  }
+
+  .demo-route {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+
+  .demo-route span {
+    background: rgba(255,255,255,.11);
+    border: 1px solid rgba(255,255,255,.16);
+    color: #e7eef8;
+    border-radius: 999px;
+    padding: 10px 13px;
+    font-size: 14px;
+    font-weight: 750;
+  }
+
+  .arch-visual {
+    display: grid;
+    gap: 14px;
+    min-width: 480px;
+  }
+
+  .arch-track {
+    display: grid;
+    grid-template-columns: 1fr 42px 1fr 42px 1fr;
+    align-items: stretch;
+    gap: 10px;
+  }
+
+  .arch-node {
+    background: rgba(255,255,255,.76);
+    border: 1px solid var(--line);
+    border-radius: 24px;
+    padding: 22px;
+    min-height: 146px;
+  }
+
+  .arch-node b {
+    display: block;
+    font-size: 18px;
+    margin-bottom: 10px;
+  }
+
+  .arch-node span {
+    color: var(--muted);
+    font-size: 14px;
+    line-height: 1.45;
+  }
+
+  .arch-arrow {
+    display: grid;
+    place-items: center;
+    color: var(--blue);
+    font-size: 26px;
+    font-weight: 900;
+  }
+
+  .cloud-map {
+    width: 100%;
+    display: grid;
+    gap: 13px;
+  }
+
+  .cloud-row {
+    border-radius: 20px;
+    background: rgba(255,255,255,.76);
+    border: 1px solid var(--line);
+    padding: 16px 18px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 14px;
+  }
+
+  .cloud-row b { font-size: 16px; }
+  .cloud-row span { color: var(--muted); font-size: 13px; text-align: right; }
+
+  @media (max-width: 980px) {
+    .before-after, .arch-track { grid-template-columns: 1fr; }
+    .arrow-mid, .arch-arrow { margin: 0 auto; transform: rotate(90deg); }
+    .role-map { grid-template-columns: 1fr; }
+  }
+
+  .media {
+    min-height: 420px;
+    border: 2px dashed rgba(31,79,143,.25);
+    border-radius: 28px;
+    background:
+      radial-gradient(circle at 20% 20%, rgba(31,79,143,.10), transparent 34%),
+      rgba(255,255,255,.62);
+    display: grid;
+    place-items: center;
+    padding: 30px;
+    box-shadow: var(--shadow);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .media.small-media { min-height: 260px; box-shadow: none; }
+  .media.tall { min-height: 520px; }
+
+  .media-label {
+    text-align: center;
+    color: var(--muted);
+    max-width: 360px;
+  }
+
+  .media-label strong {
+    display: block;
+    color: var(--ink);
+    font-size: 18px;
+    margin-bottom: 8px;
+  }
+
+  .phone-row {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 18px;
+    width: 100%;
+  }
+
+  .phone-slot {
+    min-height: 330px;
+    border: 2px dashed rgba(23,32,51,.16);
+    border-radius: 28px;
+    background: rgba(255,255,255,.66);
+    display: grid;
+    place-items: center;
+    padding: 20px;
+    color: var(--muted);
+    text-align: center;
+  }
+
+  .flow {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 14px;
+    margin-top: 30px;
+  }
+
+  .flow-step {
+    background: rgba(255,255,255,.72);
+    border: 1px solid var(--line);
+    border-radius: 18px;
+    padding: 18px;
+    min-height: 116px;
+  }
+
+  .flow-step .label {
+    color: var(--blue);
+    font-weight: 850;
+    font-size: 12px;
+    letter-spacing: .1em;
+    text-transform: uppercase;
+    margin-bottom: 8px;
+  }
+
+  .flow-step p {
+    color: var(--muted);
+    line-height: 1.45;
+    font-size: 15px;
+  }
+
+  .quote-box {
+    margin-top: 32px;
+    background: var(--ink);
+    color: white;
+    border-radius: 26px;
+    padding: 26px 30px;
+    max-width: 820px;
+    box-shadow: var(--shadow);
+  }
+
+  .quote-box p {
+    font-size: 22px;
+    line-height: 1.35;
+    letter-spacing: -0.02em;
+  }
+
+  .quote-box span { color: #b9c6dc; }
+
+  .architecture {
+    display: grid;
+    gap: 14px;
+    min-width: 480px;
+  }
+
+  .arch-row {
+    display: grid;
+    grid-template-columns: 155px 1fr;
+    gap: 12px;
+    align-items: stretch;
+  }
+
+  .arch-label {
+    border-radius: 18px;
+    background: var(--ink);
+    color: white;
+    padding: 16px;
+    font-weight: 850;
+    display: grid;
+    place-items: center;
+    text-align: center;
+    font-size: 15px;
+  }
+
+  .arch-body {
+    border: 1px solid var(--line);
+    border-radius: 18px;
+    background: rgba(255,255,255,.74);
+    padding: 16px 18px;
+    color: var(--muted);
+    line-height: 1.45;
+    font-size: 15px;
+  }
+
+  .arch-body b { color: var(--ink); }
+
+  .split-box {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 18px;
+    margin-top: 28px;
+  }
+
+  .final-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 18px;
+    margin-top: 36px;
+    max-width: 980px;
+  }
+
+  .final-card {
+    background: rgba(255,255,255,.70);
+    border: 1px solid var(--line);
+    border-radius: 24px;
+    padding: 26px;
+    text-align: left;
+  }
+
+  .final-card b {
+    display: block;
+    font-size: 19px;
+    margin-bottom: 10px;
+  }
+
+  .final-card span {
+    color: var(--muted);
+    line-height: 1.45;
+    font-size: 15px;
+  }
+
+  .footer {
+    display: flex;
+    justify-content: space-between;
+    color: var(--muted);
+    font-size: 12px;
+    padding-top: 24px;
+  }
+
+  #nav {
+    position: fixed;
+    right: 24px;
+    bottom: 22px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    z-index: 80;
+    background: rgba(255,255,255,.72);
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    padding: 8px;
+    backdrop-filter: blur(10px);
+    box-shadow: 0 12px 30px rgba(23,32,51,.10);
+  }
+
+  .nav-btn {
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    border: 0;
+    background: var(--ink);
+    color: white;
+    cursor: pointer;
+    font-weight: 800;
+  }
+
+  #counter {
+    min-width: 58px;
+    text-align: center;
+    color: var(--muted);
+    font-size: 12px;
+    font-weight: 700;
+  }
+
+  .speaker-note {
+    display: none;
+  }
+
+  #notes {
+    position: fixed;
+    left: 24px;
+    bottom: 22px;
+    max-width: 620px;
+    background: rgba(23,32,51,.94);
+    color: white;
+    padding: 16px 18px;
+    border-radius: 18px;
+    z-index: 90;
+    line-height: 1.5;
+    font-size: 14px;
+    box-shadow: var(--shadow);
+    display: none;
+  }
+
+  #notes.visible { display: block; }
+
+  @media (max-width: 980px) {
+    .slide { padding: 38px 28px; }
+    .content.two, .content.two-wide-left { grid-template-columns: 1fr; }
+    .cards, .final-grid, .flow, .split-box { grid-template-columns: 1fr; }
+    .phone-row { grid-template-columns: 1fr; }
+    .media { min-height: 280px; }
+    h1 { font-size: 52px; }
+    h2 { font-size: 42px; }
+  }
+</style>
+</head>
+<body>
+<div id="progress"></div>
+
+<main id="deck">
+
+  <section class="slide active">
+    <div class="topbar"><strong>Defensa PFC</strong><span>01 · SIGIA</span></div>
+    <div class="content two">
+      <div>
+        <div class="kicker">Proyecto final</div>
+        <h1><span class="accent">SIGIA</span></h1>
+        <p class="lead">Sistema Integral de Gestión de Incidencias y Asistencia.</p>
+        <div class="pill-row">
+          <span class="pill">App Android nativa</span>
+          <span class="pill">API REST Spring Boot</span>
+          <span class="pill">Azure + Terraform + DevOps</span>
+        </div>
+        <p class="small" style="margin-top:34px;">Alejandro Serrano Ortega · Desarrollo de Aplicaciones Multiplataforma</p>
+      </div>
+      <div class="media tall">
+        <div class="media-label">
+          <strong>[CAPTURA / MOCKUP PRINCIPAL]</strong>
+          Imagen grande de la app: login + listado + detalle, o una composición sencilla con 2-3 pantallas.
+        </div>
+      </div>
+    </div>
+    <div class="footer"><span></span><span></span></div>
+    <aside class="speaker-note">Buenas, soy Alejandro Serrano Ortega y voy a presentar SIGIA. Es una plataforma para gestionar incidencias, formada por una app Android, una API REST y una infraestructura cloud en Azure. La parte principal que voy a enseñar es la app, pero lo importante es que no es una maqueta: consume un backend real y está preparada para desplegarse en cloud.</aside>
+  </section>
+
+  <section class="slide">
+    <div class="topbar"><strong>Problema</strong><span>02 · Contexto</span></div>
+    <div class="content two-wide-left">
+      <div>
+        <div class="kicker">Punto de partida</div>
+        <h2>El problema no es registrar una incidencia. <span class="accent">Es no perder el contexto.</span></h2>
+        <p class="lead">Cuando una incidencia se reparte entre correos, mensajes, capturas y hojas de cálculo, el seguimiento depende demasiado de la memoria de las personas.</p>
+        <div class="cards problem-cards">
+          <div class="card"><div class="nummark">1</div><h3>Información dispersa</h3><p>Datos y evidencias repartidos en varios canales.</p></div>
+          <div class="card"><div class="nummark">2</div><h3>Responsable poco claro</h3><p>No siempre queda registrado quién atiende cada caso.</p></div>
+          <div class="card"><div class="nummark">3</div><h3>Sin trazabilidad</h3><p>Cuesta reconstruir qué ocurrió y cuándo.</p></div>
+        </div>
+      </div>
+      <div class="media">
+        <div class="visual-system">
+          <div class="before-after">
+            <div class="visual-panel">
+              <h4>Antes</h4>
+              <div class="channel-stack">
+                <div class="channel">Correo</div>
+                <div class="channel">Mensajes</div>
+                <div class="channel">Capturas sueltas</div>
+                <div class="channel">Hojas de cálculo</div>
+              </div>
+              <div class="visual-note">Información útil, pero repartida.</div>
+            </div>
+            <div class="arrow-mid">→</div>
+            <div class="visual-panel after">
+              <h4>Con SIGIA</h4>
+              <div class="case-card">
+                <div class="case-title">Incidencia trazable</div>
+                <div class="case-meta">
+                  <span class="mini-badge">Estado</span>
+                  <span class="mini-badge">Responsable</span>
+                  <span class="mini-badge">Mensajes</span>
+                  <span class="mini-badge">Adjuntos</span>
+                  <span class="mini-badge">Historial</span>
+                </div>
+              </div>
+              <div class="visual-note">Un único caso con contexto completo.</div>
+            </div>
+          </div>
+          <div class="visual-note">[OPCIONAL] Sustituir por diagrama propio “canales dispersos → caso centralizado”.</div>
+        </div>
+      </div>
+    </div>
+    <div class="footer"><span></span><span></span></div>
+    <aside class="speaker-note">El problema que resuelve SIGIA es muy común: incidencias que empiezan en un correo, continúan por mensajes y acaban con capturas o documentos sueltos. Eso hace que se pierda contexto. SIGIA intenta centralizar ese flujo para que cada incidencia tenga estado, responsable, mensajes, adjuntos e historial.</aside>
+  </section>
+
+  <section class="slide">
+    <div class="topbar"><strong>Solución</strong><span>03 · Ciclo de vida</span></div>
+    <div class="content">
+      <div>
+        <div class="kicker">Qué construye SIGIA</div>
+        <h2>Una plataforma para seguir una incidencia <span class="accent">desde que nace hasta que se cierra.</span></h2>
+        <div class="flow">
+          <div class="flow-step"><div class="label">Crear</div><p>Alta de la solicitud desde Android, con modo manual o asistido.</p></div>
+          <div class="flow-step"><div class="label">Asignar</div><p>Equipo, técnico, prioridad, estado y responsable.</p></div>
+          <div class="flow-step"><div class="label">Trabajar</div><p>Mensajes, adjuntos, cambios de estado e historial.</p></div>
+          <div class="flow-step"><div class="label">Cerrar</div><p>Resolución, cierre y trazabilidad final del caso.</p></div>
+        </div>
+        <div class="media small-media" style="margin-top:22px; min-height:150px; box-shadow:none;">
+          <div class="media-label"><strong>[VISUAL OPCIONAL]</strong> Línea de ciclo de vida con capturas pequeñas de creación, detalle, mensajes e historial.</div>
+        </div>
+        <div class="quote-box"><p>La app es la entrada del usuario; el backend decide y registra; Azure sostiene los datos, los adjuntos y el despliegue.</p></div>
+      </div>
+    </div>
+    <div class="footer"><span></span><span></span></div>
+    <aside class="speaker-note">La solución se centra en dar un ciclo de vida claro. Una incidencia se crea, se clasifica, se asigna, se trabaja con mensajes y adjuntos, cambia de estado y finalmente se resuelve o se cierra. La app es el punto de entrada, pero la lógica y los permisos están en el backend.</aside>
+  </section>
+
+  <section class="slide">
+    <div class="topbar"><strong>App Android</strong><span>04 · Producto</span></div>
+    <div class="content two">
+      <div>
+        <div class="kicker">La parte visible</div>
+        <h2>La app no es una pantalla suelta: <span class="accent">es el cliente real de la plataforma.</span></h2>
+        <div class="list">
+          <div class="list-item"><span class="dot-num">1</span><span><b>Login real</b> contra backend, token JWT y recuperación de perfil con rol y equipo.</span></div>
+          <div class="list-item"><span class="dot-num">2</span><span><b>Sesión persistente</b> con DataStore para no depender de un flujo manual cada vez.</span></div>
+          <div class="list-item"><span class="dot-num">3</span><span><b>Navegación por rol</b>: usuario final, técnico y manager.</span></div>
+          <div class="list-item"><span class="dot-num">4</span><span><b>Gestión completa</b>: listado, creación, detalle, mensajes, adjuntos, historial y notificaciones.</span></div>
+        </div>
+      </div>
+      <div class="phone-row featured">
+        <div class="phone-slot main-shot"><span class="slot-title">[CAPTURA PRINCIPAL]</span><span class="slot-desc">Login o pantalla principal. Debe ser la imagen que más venda la app.</span></div>
+        <div class="phone-slot"><span class="slot-title">[CAPTURA]</span><span class="slot-desc">Listado de incidencias con tarjetas y filtros.</span></div>
+        <div class="phone-slot"><span class="slot-title">[CAPTURA]</span><span class="slot-desc">Detalle con mensajes, adjuntos e historial.</span></div>
+      </div>
+    </div>
+    <div class="footer"><span></span><span></span></div>
+    <aside class="speaker-note">La app es lo que más quiero enseñar. Tiene login real, guarda sesión, redirige según rol y consume datos reales del backend. No está hardcodeada para enseñar pantallas: trabaja con incidencias, catálogos, mensajes, adjuntos y notificaciones.</aside>
+  </section>
+
+  <section class="slide">
+    <div class="topbar"><strong>Roles</strong><span>05 · Experiencia por perfil</span></div>
+    <div class="content">
+      <div>
+        <div class="kicker">Cada usuario ve lo que necesita</div>
+        <h2>Tres perfiles principales, <span class="accent">un mismo sistema.</span></h2>
+        <div class="cards" style="margin-top:30px;">
+          <div class="card soft-green"><div class="num" style="color:var(--green);">Usuario final</div><h3>Crea y consulta</h3><p>Registra incidencias, revisa estado, añade mensajes, adjuntos y consulta notificaciones.</p></div>
+          <div class="card soft-blue"><div class="num">Técnico</div><h3>Trabaja y resuelve</h3><p>Consulta incidencias asignadas o pendientes, toma casos, cambia estados y documenta actuaciones.</p></div>
+          <div class="card soft-amber"><div class="num" style="color:var(--amber);">Manager</div><h3>Supervisa y coordina</h3><p>Revisa incidencias de equipo, asigna técnicos, ajusta prioridades y cierra casos resueltos.</p></div>
+        </div>
+        <div class="role-map">
+          <div class="role-path"><strong>[CAPTURA] Usuario</strong><span>Home o listado de “mis incidencias”.</span></div>
+          <div class="role-path"><strong>[CAPTURA] Técnico</strong><span>Incidencias asignadas / pendientes de tomar.</span></div>
+          <div class="role-path"><strong>[CAPTURA] Manager</strong><span>Supervisión, asignación y cierre.</span></div>
+        </div>
+        <div class="quote-box"><p>Android adapta la interfaz, pero la autorización real se comprueba en el servidor.</p></div>
+      </div>
+    </div>
+    <div class="footer"><span></span><span></span></div>
+    <aside class="speaker-note">SIGIA diferencia usuario final, técnico y manager. La app cambia lo que enseña, pero la seguridad no se basa solo en ocultar botones. Cada operación vuelve a validarse en el backend según rol y contexto.</aside>
+  </section>
+
+  <section class="slide">
+    <div class="topbar"><strong>Demo</strong><span>06 · App en funcionamiento</span></div>
+    <div class="content two-wide-left">
+      <div>
+        <div class="kicker">Cambio a la aplicación</div>
+        <h2>Ahora enseño SIGIA funcionando, no solo descrita.</h2>
+        <p class="lead">La demo se centra en tres pruebas: entrar con un rol, gestionar una incidencia y comprobar la trazabilidad del caso.</p>
+        <div class="demo-checks">
+          <div class="demo-check"><span class="mark">1</span><div><b>Sesión y rol</b><span>Login, recuperación del perfil y redirección a la vista correspondiente.</span></div></div>
+          <div class="demo-check"><span class="mark">2</span><div><b>Gestión de incidencia</b><span>Listado, filtros, creación y pantalla de detalle.</span></div></div>
+          <div class="demo-check"><span class="mark">3</span><div><b>Trazabilidad</b><span>Mensajes, adjuntos, historial y notificaciones internas.</span></div></div>
+        </div>
+      </div>
+      <div class="demo-card-clean">
+        <div class="demo-kicker">Demo en vivo</div>
+        <div class="demo-main">Abrir emulador o dispositivo</div>
+        <div class="demo-sub">A partir de aquí, la presentación pasa a segundo plano y la app toma el protagonismo.</div>
+      </div>
+    </div>
+    <div class="footer"><span></span><span></span></div>
+    <aside class="speaker-note">Ahora paso a la demo. Voy a enseñar tres cosas: primero que el login y el rol funcionan; después el flujo de incidencias; y por último la trazabilidad con mensajes, adjuntos, historial y notificaciones.</aside>
+  </section>
+
+  <section class="slide">
+    <div class="topbar"><strong>Backend</strong><span>07 · Qué sostiene la app</span></div>
+    <div class="content two">
+      <div>
+        <div class="kicker">Después de la demo</div>
+        <h2>La app no accede directamente a datos: <span class="accent">todo pasa por la API.</span></h2>
+        <p class="lead">El backend centraliza autenticación, permisos, lógica de negocio, persistencia y comunicación con servicios cloud.</p>
+        <div class="list">
+          <div class="list-item"><span class="dot-num">A</span><span><b>Spring Boot</b> con controladores, servicios, repositorios, entidades y DTOs.</span></div>
+          <div class="list-item"><span class="dot-num">B</span><span><b>JWT + BCrypt</b> para autenticación y almacenamiento seguro de contraseñas.</span></div>
+          <div class="list-item"><span class="dot-num">C</span><span><b>Flyway</b> para migraciones y datos iniciales versionados.</span></div>
+        </div>
+      </div>
+      <div class="arch-visual">
+        <div class="arch-track">
+          <div class="arch-node"><b>Android</b><span>Retrofit, OkHttp, DataStore y pantallas por rol.</span></div>
+          <div class="arch-arrow">→</div>
+          <div class="arch-node"><b>API REST</b><span>Autenticación, autorización, reglas de negocio y DTOs.</span></div>
+          <div class="arch-arrow">→</div>
+          <div class="arch-node"><b>Datos</b><span>Azure SQL para entidades y Blob Storage para adjuntos.</span></div>
+        </div>
+        <div class="media small-media" style="min-height:190px; box-shadow:none;">
+          <div class="media-label"><strong>[DIAGRAMA OPCIONAL]</strong> Sustituir por esquema limpio Android → API → Azure SQL / Blob / Key Vault.</div>
+        </div>
+      </div>
+    </div>
+    <div class="footer"><span></span><span></span></div>
+    <aside class="speaker-note">Por debajo, el backend es el centro del sistema. La app no toca la base de datos ni el almacenamiento. Todo pasa por la API, que valida token, rol, contexto y permisos antes de ejecutar cualquier operación.</aside>
+  </section>
+
+  <section class="slide">
+    <div class="topbar"><strong>Cloud & DevOps</strong><span>08 · Despliegue</span></div>
+    <div class="content two-wide-left">
+      <div>
+        <div class="kicker">Infraestructura</div>
+        <h2>El proyecto no depende de un entorno local.</h2>
+        <p class="lead">La infraestructura está definida como código y el backend se despliega como contenedor sobre Azure.</p>
+        <div class="split-box">
+          <div class="card"><div class="num">Azure</div><h3>Servicios principales</h3><p>App Service, Azure SQL, Blob Storage, Key Vault, ACR, Application Insights y Log Analytics.</p></div>
+          <div class="card"><div class="num">DevOps</div><h3>Automatización</h3><p>Terraform, estado remoto, pipelines, build Docker, publicación en ACR y despliegue.</p></div>
+        </div>
+      </div>
+      <div class="media">
+        <div class="cloud-map">
+          <div class="cloud-row"><b>Build</b><span>Maven + tests + imagen Docker</span></div>
+          <div class="cloud-row"><b>Registry</b><span>Azure Container Registry</span></div>
+          <div class="cloud-row"><b>Runtime</b><span>Azure App Service</span></div>
+          <div class="cloud-row"><b>Datos</b><span>Azure SQL + Blob Storage</span></div>
+          <div class="cloud-row"><b>Seguridad</b><span>Key Vault + RBAC + Managed Identity</span></div>
+          <div class="visual-note">[OPCIONAL] Reemplazar por diagrama cloud simplificado de la memoria.</div>
+        </div>
+      </div>
+    </div>
+    <div class="footer"><span></span><span></span></div>
+    <aside class="speaker-note">En cloud, el backend se empaqueta como Docker, se publica en ACR y se ejecuta en App Service. Los datos van a Azure SQL, los adjuntos a Blob Storage y los secretos a Key Vault. Terraform y Azure DevOps permiten que la infraestructura y el despliegue sean más reproducibles.</aside>
+  </section>
+
+  <section class="slide">
+    <div class="topbar"><strong>Validación</strong><span>09 · Qué queda demostrado</span></div>
+    <div class="content two">
+      <div>
+        <div class="kicker">Qué queda demostrado</div>
+        <h2>Funciona como sistema integrado, no como piezas aisladas.</h2>
+        <div class="list">
+          <div class="list-item"><span class="dot-num">✓</span><span><b>App conectada a API real</b>: login, sesión, perfiles, incidencias, mensajes, adjuntos e historial.</span></div>
+          <div class="list-item"><span class="dot-num">✓</span><span><b>Backend desplegable</b>: tests, Docker, migraciones y endpoints principales.</span></div>
+          <div class="list-item"><span class="dot-num">✓</span><span><b>Infraestructura cloud</b>: recursos Azure definidos con Terraform y pipelines.</span></div>
+        </div>
+      </div>
+      <div>
+        <div class="kicker" style="color:var(--amber);">Mejoras futuras</div>
+        <div class="cards" style="grid-template-columns:1fr;">
+          <div class="card soft-amber"><h3>Administración visual completa</h3><p>El rol admin existe en backend, pero el módulo visual queda como evolución.</p></div>
+          <div class="card soft-amber"><h3>Push notifications</h3><p>Actualmente son notificaciones internas; Firebase queda como mejora.</p></div>
+          <div class="card soft-amber"><h3>Más endurecimiento cloud</h3><p>ACR privado, proxy backend para adjuntos, más observabilidad y más pruebas automatizadas.</p></div>
+        </div>
+      </div>
+    </div>
+    <div class="footer"><span></span><span></span></div>
+    <aside class="speaker-note">También es importante decir lo que no está cerrado. El admin visual completo, las push notifications o un proxy backend para cerrar completamente Blob Storage quedan como mejoras futuras. Eso no invalida el proyecto: deja claro el alcance real.</aside>
+  </section>
+
+  <section class="slide">
+    <div class="topbar"><strong>Cierre</strong><span>10 · Conclusión</span></div>
+    <div class="content center">
+      <div>
+        <div class="kicker">Conclusión</div>
+        <h2>SIGIA no es solo una app: <span class="accent">es una plataforma completa.</span></h2>
+        <p class="lead" style="margin-left:auto;margin-right:auto;">Centraliza incidencias, diferencia roles, conserva historial y conecta Android, backend y cloud en una solución integrada.</p>
+        <div class="final-grid">
+          <div class="final-card"><b>App Android</b><span>Cliente real con login, roles, incidencias, adjuntos, mensajes e historial.</span></div>
+          <div class="final-card"><b>API REST</b><span>Backend con autenticación, autorización, lógica de negocio y persistencia.</span></div>
+          <div class="final-card"><b>Azure + DevOps</b><span>Infraestructura automatizada, contenedor, pipelines, secretos y observabilidad.</span></div>
+        </div>
+        <p class="small" style="margin-top:40px;">Muchas gracias · Alejandro Serrano Ortega</p>
+      </div>
+    </div>
+    <div class="footer"><span></span><span></span></div>
+    <aside class="speaker-note">Como conclusión, SIGIA cumple el objetivo: una plataforma propia de gestión de incidencias con app Android, backend REST e infraestructura cloud. No es solo una maqueta visual: la app consume una API real, el backend aplica reglas y permisos, y la infraestructura permite desplegar la solución.</aside>
+  </section>
+
+</main>
+
+<nav id="nav" aria-label="Navegación de diapositivas">
+  <button class="nav-btn" id="prev" title="Anterior">‹</button>
+  <span id="counter">1 / 10</span>
+  <button class="nav-btn" id="next" title="Siguiente">›</button>
+</nav>
+
+<div id="notes"></div>
+
+<script>
+  const slides = Array.from(document.querySelectorAll('.slide'));
+  const progress = document.getElementById('progress');
+  const counter = document.getElementById('counter');
+  const notes = document.getElementById('notes');
+  let current = 0;
+
+  function updateNotes() {
+    const note = slides[current].querySelector('.speaker-note');
+    notes.textContent = note ? note.textContent : '';
+  }
+
+  function goTo(index) {
+    if (index < 0 || index >= slides.length) return;
+    slides[current].classList.remove('active');
+    current = index;
+    slides[current].classList.add('active');
+    counter.textContent = `${current + 1} / ${slides.length}`;
+    progress.style.width = `${((current + 1) / slides.length) * 100}%`;
+    updateNotes();
+  }
+
+  document.getElementById('prev').addEventListener('click', () => goTo(current - 1));
+  document.getElementById('next').addEventListener('click', () => goTo(current + 1));
+
+  document.addEventListener('keydown', (e) => {
+    if (['ArrowRight', 'ArrowDown', 'PageDown', ' '].includes(e.key)) { e.preventDefault(); goTo(current + 1); }
+    if (['ArrowLeft', 'ArrowUp', 'PageUp'].includes(e.key)) { e.preventDefault(); goTo(current - 1); }
+    if (e.key.toLowerCase() === 'n') { notes.classList.toggle('visible'); updateNotes(); }
+    if (e.key === 'Home') goTo(0);
+    if (e.key === 'End') goTo(slides.length - 1);
+  });
+
+  goTo(0);
+</script>
+</body>
+</html>
